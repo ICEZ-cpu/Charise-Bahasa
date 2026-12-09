@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Pilihan Ganda - Pancasila & Bahasa Indonesia Bab 4</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f0f4f8;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+    header {
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+    header p {
+      margin: 4px 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+    .credit {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+    .score-badge {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .btn-restart {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-restart:hover {
+      background: #1d4ed8;
+    }
+    .question-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+    .category-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .cat-pkn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .cat-bi {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 4px 0 14px;
+      line-height: 1.5;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .option-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: all 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+    .explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      display: none;
+    }
+    .explanation.show {
+      display: block;
+    }
+    .explanation.ok {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #14532d;
+    }
+    .explanation.err {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      color: #7f1d1d;
+    }
+    .result-box {
+      display: none;
+      text-align: center;
+      background: #eff6ff;
+      border: 2px solid #3b82f6;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .result-box.show {
+      display: block;
+    }
+    .result-box h2 {
+      margin: 0 0 8px;
+      color: #1e3a8a;
+    }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Latihan Soal Kelas 3 SD (Pilihan Ganda)</h1>
+      <p>Pendidikan Pancasila (Aturan, Hak & Kewajiban) &amp; Bahasa Indonesia Bab 4 (Ungkapan &amp; Unsur Dongeng)</p>
+      <div class="credit">Maked by Sujato Andika Nanda</div>
+    </header>
+
+    <div class="top-bar">
+      <div class="score-badge" id="progressText">Terjawab: 0 / 30 | Benar: 0</div>
+      <button class="btn-restart" onclick="startQuiz()">&#x21bb; Restart &amp; Acak Soal</button>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="result-box" id="resultBox">
+      <h2>Hasil Akhir Kuis</h2>
+      <p id="finalScoreText" style="font-size: 1.15rem; font-weight: 700;"></p>
+      <button class="btn-restart" onclick="startQuiz()">Ulangi Kuis (Acak Ulang)</button>
+    </div>
+
+    <footer>Maked by Sujato Andika Nanda</footer>
+  </div>
+
+  <script>
+    const quizData = [
+      // 10 Soal Pendidikan Pancasila (Latihan 2)
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "_____ adalah tindakan atau perbuatan yang harus dilakukan agar tercipta ketertiban.",
+        options: ["aturan", "hak", "kewajiban", "perintah"],
+        answer: "aturan",
+        explanation: "Jawaban yang benar adalah <u>aturan</u>. Aturan dibuat sebagai pedoman perbuatan yang harus dipatuhi agar tercipta ketertiban."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Aturan di rumah dipatuhi oleh _____.",
+        options: ["seluruh anggota keluarga", "seluruh warga masyarakat", "seluruh warga sekolah", "seluruh warga negara Indonesia"],
+        answer: "seluruh anggota keluarga",
+        explanation: "Jawaban yang benar adalah <u>seluruh anggota keluarga</u> karena aturan di rumah berlaku bagi ayah, ibu, dan anak."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Sesuatu yang harus kita laksanakan dengan penuh tanggung jawab disebut _____.",
+        options: ["kewajiban", "hak", "tindakan", "hiburan"],
+        answer: "kewajiban",
+        explanation: "Jawaban yang benar adalah <u>kewajiban</u>. Kewajiban adalah segala sesuatu yang wajib dilaksanakan dengan penuh tanggung jawab."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Kita harus melaksanakan kewajiban dengan baik agar _____.",
+        options: ["hak orang lain tidak terganggu", "mengganggu orang lain", "bertengkar dengan orang lain", "tidak rukun dengan orang lain"],
+        answer: "hak orang lain tidak terganggu",
+        explanation: "Jawaban yang benar adalah <u>hak orang lain tidak terganggu</u>. Pelaksanaan kewajiban menjaga keseimbangan agar hak orang lain tetap terpenuhi."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Berikut adalah hak dalam pelaksanaan aturan di rumah, kecuali _____.",
+        options: ["melaksanakan ibadah", "mendapat tempat tinggal yang layak", "memperoleh makanan yang sehat dan bergizi", "mendapat kasih sayang dari orang tua"],
+        answer: "melaksanakan ibadah",
+        explanation: "Jawaban yang benar adalah <u>melaksanakan ibadah</u>, karena melaksanakan ibadah merupakan kewajiban, sedangkan pilihan lainnya adalah hak anak di rumah."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Berikut yang merupakan kewajiban dalam pelaksanaan aturan di sekolah adalah _____.",
+        options: ["siswa menghormati guru dan warga sekolah lainnya", "siswa mendapatkan ilmu pengetahuan di sekolah", "siswa bertanya dan menyampaikan pendapat kepada guru", "siswa bermain bersama teman-temannya saat jam istirahat"],
+        answer: "siswa menghormati guru dan warga sekolah lainnya",
+        explanation: "Jawaban yang benar adalah <u>siswa menghormati guru dan warga sekolah lainnya</u>. Pilihan lainnya merupakan hak siswa di sekolah."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Berikut yang merupakan hak dalam pelaksanaan aturan di lingkungan sekitar adalah _____.",
+        options: ["mendapatkan fasilitas dari negara atau pemerintah", "mematuhi peraturan di sekitar", "menjaga kebersihan lingkungan", "membayar pajak"],
+        answer: "mendapatkan fasilitas dari negara atau pemerintah",
+        explanation: "Jawaban yang benar adalah <u>mendapatkan fasilitas dari negara atau pemerintah</u>. Mematuhi aturan, menjaga kebersihan, dan membayar pajak adalah kewajiban."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Jika seluruh warga masyarakat mematuhi aturan di lingkungan sekitar, maka lingkungan akan terasa _____.",
+        options: ["tertib", "kacau", "hancur", "ricuh"],
+        answer: "tertib",
+        explanation: "Jawaban yang benar adalah <u>tertib</u>. Kepatuhan terhadap aturan menciptakan ketertiban, keamanan, dan kenyamanan."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Apabila kita tidak mematuhi aturan di rumah serta tidak melaksanakan kewajiban dengan baik, maka kita dapat _____.",
+        options: ["ditegur oleh orang tua", "disayang orang tua", "dilindungi oleh ibu", "kasih sayang dari guru"],
+        answer: "ditegur oleh orang tua",
+        explanation: "Jawaban yang benar adalah <u>ditegur oleh orang tua</u> sebagai bentuk sanksi atau pembinaan di lingkungan rumah."
+      },
+      {
+        category: "Pendidikan Pancasila",
+        type: "pkn",
+        question: "Di bawah ini, sanksi yang terberat datang dari aturan _____ apabila tidak dipatuhi.",
+        options: ["di lingkungan masyarakat", "di sekolah", "di rumah", "pribadi"],
+        answer: "di lingkungan masyarakat",
+        explanation: "Jawaban yang benar adalah <u>di lingkungan masyarakat</u>, karena pelanggaran aturan masyarakat/hukum memiliki sanksi sosial maupun hukum yang lebih berat."
+      },
+
+      // 20 Soal Bahasa Indonesia (Bab 4 Review)
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Suka mencuri barang orang lain memiliki sifat _____.",
+        options: ["panjang tangan", "buah tangan", "ringan tangan", "berpangku tangan"],
+        answer: "panjang tangan",
+        explanation: "Jawaban yang benar adalah <u>panjang tangan</u>, yaitu ungkapan yang artinya suka mencuri."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Ayah membawa _____ dari Medan berupa makanan khas. Ungkapan tersebut berarti oleh-oleh.",
+        options: ["buah tangan", "buah hati", "panjang tangan", "kutu buku"],
+        answer: "buah tangan",
+        explanation: "Jawaban yang benar adalah <u>buah tangan</u>, yaitu ungkapan yang artinya oleh-oleh."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Riko suka membaca buku. Ia mendapat julukan _____.",
+        options: ["kutu buku", "bintang kelas", "naik daun", "panjang akal"],
+        answer: "kutu buku",
+        explanation: "Jawaban yang benar adalah <u>kutu buku</u>, yaitu ungkapan untuk orang yang sangat suka membaca buku."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Deni selalu merasa paling hebat. Ia memiliki sifat _____.",
+        options: ["tinggi hati", "rendah hati", "buah hati", "makan hati"],
+        answer: "tinggi hati",
+        explanation: "Jawaban yang benar adalah <u>tinggi hati</u>, yaitu ungkapan yang artinya sombong atau merasa paling hebat."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Artis itu semakin terkenal dan populer. Ia sedang _____.",
+        options: ["naik daun", "bintang kelas", "gigit jari", "bunga tidur"],
+        answer: "naik daun",
+        explanation: "Jawaban yang benar adalah <u>naik daun</u>, yaitu ungkapan yang berarti sedang terkenal atau populer."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Mimpi yang dialami saat tidur memiliki makna _____.",
+        options: ["bunga tidur", "makan hati", "buah hati", "gigit jari"],
+        answer: "bunga tidur",
+        explanation: "Jawaban yang benar adalah <u>bunga tidur</u>, yaitu ungkapan yang berarti mimpi."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Anak yang sangat disayangi orang tua menjadi _____.",
+        options: ["buah hati", "buah tangan", "tinggi hati", "rendah hati"],
+        answer: "buah hati",
+        explanation: "Jawaban yang benar adalah <u>buah hati</u>, yaitu ungkapan yang artinya anak kesayangan."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Bina tidak menyombongkan diri. Ia memiliki sifat _____.",
+        options: ["rendah hati", "tinggi hati", "makan hati", "panjang tangan"],
+        answer: "rendah hati",
+        explanation: "Jawaban yang benar adalah <u>rendah hati</u>, yaitu ungkapan yang artinya tidak sombong."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Sedih dan kecewa karena perlakuan membuat seseorang _____.",
+        options: ["makan hati", "rendah hati", "tinggi hati", "buah hati"],
+        answer: "makan hati",
+        explanation: "Jawaban yang benar adalah <u>makan hati</u>, yaitu ungkapan yang artinya menderita, sedih, atau kecewa karena perbuatan orang lain."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Gagal mendapatkan sesuatu membuat Budi kecewa dan _____.",
+        options: ["gigit jari", "naik daun", "kutu buku", "panjang tangan"],
+        answer: "gigit jari",
+        explanation: "Jawaban yang benar adalah <u>gigit jari</u>, yaitu ungkapan yang artinya kecewa atau menyesal karena tidak mendapatkan apa yang diharapkan."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Cerita khayalan yang tidak benar-benar terjadi disebut _____.",
+        options: ["dongeng", "fabel", "amanat", "imajinasi"],
+        answer: "dongeng",
+        explanation: "Jawaban yang benar adalah <u>dongeng</u>, yaitu cerita yang tidak benar-benar terjadi dan bersifat khayalan."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Si Kancil dan Buaya merupakan cerita _____.",
+        options: ["fabel", "amanat", "tokoh", "solusi"],
+        answer: "fabel",
+        explanation: "Jawaban yang benar adalah <u>fabel</u>, yaitu cerita dongeng yang tokoh utamanya adalah hewan yang bertingkah laku seperti manusia."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Suasana kelas yang ribut dan bising menjadi _____.",
+        options: ["gaduh", "gersang", "tersesat", "bersandar"],
+        answer: "gaduh",
+        explanation: "Jawaban yang benar adalah <u>gaduh</u>, yang memiliki arti ribut, rusuh, atau bising."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Hewan atau manusia yang mengalami peristiwa dalam cerita menjadi _____.",
+        options: ["tokoh", "amanat", "latar", "tema"],
+        answer: "tokoh",
+        explanation: "Jawaban yang benar adalah <u>tokoh</u>, yaitu orang, hewan, atau benda yang mengalami peristiwa dalam sebuah cerita."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Angan-angan yang ada di dalam pikiran merupakan _____.",
+        options: ["imajinasi", "solusi", "amanat", "dongeng"],
+        answer: "imajinasi",
+        explanation: "Jawaban yang benar adalah <u>imajinasi</u>, yang berarti daya pikir untuk membayangkan (angan-angan)."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Salah jalan saat mencari alamat membuat seseorang _____.",
+        options: ["tersesat", "bersandar", "gaduh", "gersang"],
+        answer: "tersesat",
+        explanation: "Jawaban yang benar adalah <u>tersesat</u>, yang berarti salah jalan atau kehilangan arah."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Kakek duduk dengan bertumpu pada kursi dan _____.",
+        options: ["bersandar", "tersesat", "gaduh", "gersang"],
+        answer: "bersandar",
+        explanation: "Jawaban yang benar adalah <u>bersandar</u>, yang berarti meletakkan punggung/bahu bertumpu pada sesuatu."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Pesan atau nasihat dalam sebuah cerita merupakan _____.",
+        options: ["amanat", "tokoh", "fabel", "imajinasi"],
+        answer: "amanat",
+        explanation: "Jawaban yang benar adalah <u>amanat</u>, yaitu pesan moral atau nasihat yang ingin disampaikan pengarang dalam cerita."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Jalan keluar untuk menyelesaikan masalah adalah _____.",
+        options: ["solusi", "amanat", "imajinasi", "gaduh"],
+        answer: "solusi",
+        explanation: "Jawaban yang benar adalah <u>solusi</u>, yang berarti penyelesaian atau jalan keluar dari suatu masalah."
+      },
+      {
+        category: "Bahasa Indonesia Bab 4",
+        type: "bi",
+        question: "Tanah yang kering dan tidak subur terlihat _____.",
+        options: ["gersang", "gaduh", "tersesat", "bersandar"],
+        answer: "gersang",
+        explanation: "Jawaban yang benar adalah <u>gersang</u>, yang memiliki arti kering dan tidak subur."
+      }
+    ];
+
+    let shuffledQuestions = [];
+    let answeredCount = 0;
+    let correctCount = 0;
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function updateProgress() {
+      document.getElementById("progressText").textContent =
+        `Terjawab: ${answeredCount} / ${shuffledQuestions.length} | Benar: ${correctCount}`;
+
+      if (answeredCount === shuffledQuestions.length) {
+        const score = Math.round((correctCount / shuffledQuestions.length) * 100);
+        const resultBox = document.getElementById("resultBox");
+        document.getElementById("finalScoreText").textContent =
+          `Skor Kamu: ${score} (${correctCount} benar dari ${shuffledQuestions.length} soal)`;
+        resultBox.classList.add("show");
+      }
+    }
+
+    function startQuiz() {
+      answeredCount = 0;
+      correctCount = 0;
+      document.getElementById("resultBox").classList.remove("show");
+      shuffledQuestions = shuffleArray(quizData).map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      shuffledQuestions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const badgeClass = item.type === "pkn" ? "cat-pkn" : "cat-bi";
+        card.innerHTML = `
+          <span class="category-tag ${badgeClass}">${item.category}</span>
+          <div class="question-text">${index + 1}. ${item.question}</div>
+          <div class="options-list" id="opts-${index}"></div>
+          <div class="explanation" id="exp-${index}"></div>
+        `;
+
+        container.appendChild(card);
+
+        const optsContainer = card.querySelector(`#opts-${index}`);
+        const letters = ["A", "B", "C", "D"];
+
+        item.shuffledOptions.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = `${letters[optIdx]}. ${optText}`;
+          btn.onclick = () => handleAnswer(index, optText, btn);
+          optsContainer.appendChild(btn);
+        });
+      });
+
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleAnswer(qIndex, selectedOption, clickedBtn) {
+      const item = shuffledQuestions[qIndex];
+      const optsContainer = document.getElementById(`opts-${qIndex}`);
+      const buttons = optsContainer.querySelectorAll("button");
+      const expBox = document.getElementById(`exp-${qIndex}`);
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const btnText = btn.textContent.substring(3);
+        if (btnText === item.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      const isCorrect = selectedOption === item.answer;
+      if (isCorrect) {
+        correctCount++;
+        expBox.className = "explanation show ok";
+        expBox.innerHTML = `<strong>&#10004; Benar!</strong> ${item.explanation}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        expBox.className = "explanation show err";
+        expBox.innerHTML = `<strong>&#10008; Kurang Tepat!</strong> Kamu memilih <em>"${selectedOption}"</em>. ${item.explanation}`;
+      }
+
+      answeredCount++;
+      updateProgress();
+    }
+
+    startQuiz();
+  </script>
+</body>
+</html>
